@@ -59,6 +59,7 @@ class GameProvider extends ChangeNotifier {
       } else if (winner == 'O') {
         oWins++;
       }
+      _turnTimeLeft = 0;
     } else if (_isBoardFull()) {
       gameResult = 'Tie';
       ties++;
@@ -130,17 +131,15 @@ class GameProvider extends ChangeNotifier {
       return;
     }
 
-    if (_isBoardFull()) {
-      gameResult = 'Tie';
-      ties++;
-      _winningLine = <int>[];
-      _turnTimeLeft = 0;
-      notifyListeners();
-      return;
+    final winner = currentPlayer == 'X' ? 'O' : 'X';
+    gameResult = winner;
+    if (winner == 'X') {
+      xWins++;
+    } else {
+      oWins++;
     }
-
-    currentPlayer = currentPlayer == 'X' ? 'O' : 'X';
-    startTurnTimer();
+    _turnTimeLeft = 0;
+    notifyListeners();
   }
 
   void stopTurnTimer() {
