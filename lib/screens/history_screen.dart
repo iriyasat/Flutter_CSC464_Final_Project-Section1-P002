@@ -27,7 +27,7 @@ class HistoryScreen extends StatelessWidget {
         elevation: 0,
         scrolledUnderElevation: 0,
         title: Text(
-          '#  Radiant Toe',
+          '#Kata Golla by 7',
           style: GoogleFonts.plusJakartaSans(
             color: AppTheme.primary,
             fontSize: 32,

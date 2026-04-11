@@ -90,7 +90,7 @@ class _GameScreenState extends State<GameScreen> {
             elevation: 0,
             scrolledUnderElevation: 0,
             title: const Text(
-              '#  Radiant Toe',
+              '#Kata Golla by 7',
               style: TextStyle(
                 color: AppTheme.primary,
                 fontSize: 32,

@@ -33,7 +33,7 @@ class RadiantToeApp extends StatelessWidget {
         ),
       ],
       child: MaterialApp(
-        title: 'Radiant Toe',
+        title: 'Kata Golla by 7',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.lightTheme,
         initialRoute: '/setup',
