@@ -63,7 +63,7 @@ class RadiantToeApp extends StatelessWidget {
               create: (_) => GameProvider(),
             ),
             ChangeNotifierProvider<HistoryProvider>(
-              create: (_) => HistoryProvider()..init(),
+              create: (_) => HistoryProvider(),
             ),
           ],
           child: MaterialApp(

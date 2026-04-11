@@ -12,6 +12,7 @@ class HistoryScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    context.read<HistoryProvider>().init();
     final historyProvider = context.watch<HistoryProvider>();
     final gameProvider = context.watch<GameProvider>();
 

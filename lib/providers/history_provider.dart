@@ -13,6 +13,7 @@ class HistoryProvider extends ChangeNotifier {
   List<MatchModel> matches = <MatchModel>[];
   bool isLoading = true;
   StreamSubscription<List<MatchModel>>? _subscription;
+  bool _isInitialized = false;
 
   HistoryProvider({FirestoreService? firestoreService})
       : _firestoreService = firestoreService ?? FirestoreService();
@@ -35,6 +36,11 @@ class HistoryProvider extends ChangeNotifier {
   }
 
   void init() {
+    if (_isInitialized) {
+      return;
+    }
+    _isInitialized = true;
+
     _subscription?.cancel();
     isLoading = true;
 
@@ -48,6 +54,7 @@ class HistoryProvider extends ChangeNotifier {
       },
       onError: (error) {
         print('Error listening to matches stream: $error');
+        _subscription?.cancel();
         if (isLoading) {
           isLoading = false;
         }
