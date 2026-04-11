@@ -1,0 +1,72 @@
+// ignore_for_file: avoid_print
+
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+
+import '../models/match_model.dart';
+import '../services/firestore_service.dart';
+
+class HistoryProvider extends ChangeNotifier {
+  final FirestoreService _firestoreService;
+
+  List<MatchModel> matches = <MatchModel>[];
+  bool isLoading = true;
+  StreamSubscription<List<MatchModel>>? _subscription;
+
+  HistoryProvider({FirestoreService? firestoreService})
+      : _firestoreService = firestoreService ?? FirestoreService();
+
+  int get totalGames => matches.length;
+
+  String get winRate {
+    if (matches.isEmpty) {
+      return '0%';
+    }
+
+    final nonTieMatches = matches.where((m) => m.winner != 'Tie').toList();
+    if (nonTieMatches.isEmpty) {
+      return '0%';
+    }
+
+    final xWins = nonTieMatches.where((m) => m.winner == 'X').length;
+    final rate = (xWins / nonTieMatches.length) * 100;
+    return '${rate.round()}%';
+  }
+
+  void init() {
+    _subscription?.cancel();
+    isLoading = true;
+
+    _subscription = _firestoreService.getMatchesStream().listen(
+      (data) {
+        matches = data;
+        if (isLoading) {
+          isLoading = false;
+        }
+        notifyListeners();
+      },
+      onError: (error) {
+        print('Error listening to matches stream: $error');
+        if (isLoading) {
+          isLoading = false;
+        }
+        notifyListeners();
+      },
+    );
+  }
+
+  Future<void> saveMatch(MatchModel match) async {
+    try {
+      await _firestoreService.saveMatch(match);
+    } catch (e) {
+      print('Error saving match: $e');
+    }
+  }
+
+  @override
+  void dispose() {
+    _subscription?.cancel();
+    super.dispose();
+  }
+}
