@@ -1,11 +1,15 @@
-// ignore_for_file: avoid_print
-
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
 import '../models/match_model.dart';
 import '../services/firestore_service.dart';
+
+void _logError(String message, Object error) {
+  if (kDebugMode) {
+    debugPrint('$message$error');
+  }
+}
 
 class HistoryProvider extends ChangeNotifier {
   final FirestoreService _firestoreService;
@@ -53,7 +57,7 @@ class HistoryProvider extends ChangeNotifier {
         notifyListeners();
       },
       onError: (error) {
-        print('Error listening to matches stream: $error');
+        _logError('Error listening to matches stream: ', error);
         _subscription?.cancel();
         if (isLoading) {
           isLoading = false;
@@ -67,7 +71,7 @@ class HistoryProvider extends ChangeNotifier {
     try {
       await _firestoreService.saveMatch(match);
     } catch (e) {
-      print('Error saving match: $e');
+      _logError('Error saving match: ', e);
     }
   }
 
