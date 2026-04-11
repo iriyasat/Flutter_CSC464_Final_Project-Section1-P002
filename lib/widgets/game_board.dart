@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-
 import '../providers/game_provider.dart';
 
 class GameBoard extends StatelessWidget {
@@ -9,74 +8,71 @@ class GameBoard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final provider = context.watch<GameProvider>();
+
     return Container(
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: const Color(0xFF242424),
         borderRadius: BorderRadius.circular(20),
       ),
-      child: const Padding(
-        padding: EdgeInsets.all(12),
-        child: _BoardGrid(),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _buildRow(context, provider, 0),
+          const SizedBox(height: 8),
+          _buildRow(context, provider, 1),
+          const SizedBox(height: 8),
+          _buildRow(context, provider, 2),
+        ],
       ),
     );
   }
-}
 
-class _BoardGrid extends StatelessWidget {
-  const _BoardGrid();
+  Widget _buildRow(BuildContext context, GameProvider provider, int row) {
+    return Row(
+      children: [
+        _buildCell(context, provider, row * 3 + 0),
+        const SizedBox(width: 8),
+        _buildCell(context, provider, row * 3 + 1),
+        const SizedBox(width: 8),
+        _buildCell(context, provider, row * 3 + 2),
+      ],
+    );
+  }
 
-  @override
-  Widget build(BuildContext context) {
-    final provider = context.watch<GameProvider>();
-    final board = provider.board;
-    final winning = provider.winningLine.toSet();
+  Widget _buildCell(BuildContext context, GameProvider provider, int index) {
+    final cellValue = provider.board[index];
+    final isWinningCell = provider.winningLine.contains(index);
+    final canTap = cellValue.isEmpty && provider.gameResult == null;
 
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      itemCount: board.length,
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 3,
-        crossAxisSpacing: 8,
-        mainAxisSpacing: 8,
-      ),
-      itemBuilder: (context, index) {
-        final mark = board[index];
-        final isWinningCell = winning.contains(index);
-        final canTap = mark.isEmpty && provider.gameResult == null;
-
-        return GestureDetector(
-          onTap: canTap
-              ? () {
-                  context.read<GameProvider>().makeMove(index);
-                }
-              : null,
-          child: AspectRatio(
-            aspectRatio: 1.0,
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              decoration: BoxDecoration(
-                color: const Color(0xFF2C2C2E),
-                borderRadius: BorderRadius.circular(10),
-                border: isWinningCell
-                    ? Border.all(color: const Color(0xFFFF9800), width: 2.5)
-                    : null,
-              ),
-              alignment: Alignment.center,
-              child: mark.isEmpty
-                  ? const SizedBox.shrink()
-                  : Text(
-                      mark,
-                      style: GoogleFonts.plusJakartaSans(
-                        fontSize: 42,
-                        fontWeight: FontWeight.w800,
-                        color: const Color(0xFFFF9800),
-                      ),
-                    ),
-            ),
+    return Expanded(
+      child: GestureDetector(
+        onTap: canTap
+            ? () => context.read<GameProvider>().makeMove(index)
+            : null,
+        child: Container(
+          height: 100,
+          decoration: BoxDecoration(
+            color: const Color(0xFF2C2C2E),
+            borderRadius: BorderRadius.circular(12),
+            border: isWinningCell
+                ? Border.all(color: const Color(0xFFFF9800), width: 2.5)
+                : Border.all(color: Colors.transparent, width: 2.5),
           ),
-        );
-      },
+          alignment: Alignment.center,
+          child: cellValue.isEmpty
+              ? null
+              : Text(
+                  cellValue,
+                  style: GoogleFonts.plusJakartaSans(
+                    fontSize: 42,
+                    fontWeight: FontWeight.w800,
+                    color: const Color(0xFFFF9800),
+                  ),
+                ),
+        ),
+      ),
     );
   }
 }

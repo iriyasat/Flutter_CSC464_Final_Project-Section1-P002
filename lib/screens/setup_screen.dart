@@ -15,8 +15,6 @@ class _SetupScreenState extends State<SetupScreen> {
   final TextEditingController _player1Controller = TextEditingController();
   final TextEditingController _player2Controller = TextEditingController();
 
-  String _selectedDifficulty = 'Normal';
-
   @override
   void dispose() {
     _player1Controller.dispose();
@@ -41,7 +39,6 @@ class _SetupScreenState extends State<SetupScreen> {
     final p2 = rawP2.isEmpty ? 'Player 2' : rawP2;
 
     context.read<GameProvider>().setPlayerNames(p1, p2);
-    context.read<GameProvider>().setDifficulty(_selectedDifficulty);
 
     Navigator.pushNamed(context, '/game');
   }
@@ -131,34 +128,6 @@ class _SetupScreenState extends State<SetupScreen> {
                     ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 24),
-              Row(
-                children: [
-                  const Expanded(child: Divider(color: Color(0xFFE5E0D8))),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: Text(
-                      'OR CHOOSE DIFFICULTY',
-                      style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                        color: const Color(0xFF8C847B),
-                        letterSpacing: 1.8,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                  const Expanded(child: Divider(color: Color(0xFFE5E0D8))),
-                ],
-              ),
-              const SizedBox(height: 18),
-              Row(
-                children: [
-                  Expanded(child: _buildDifficultyChip('Easy')),
-                  const SizedBox(width: 10),
-                  Expanded(child: _buildDifficultyChip('Normal')),
-                  const SizedBox(width: 10),
-                  Expanded(child: _buildDifficultyChip('Expert')),
-                ],
               ),
               const SizedBox(height: 24),
             ],
@@ -266,34 +235,4 @@ class _SetupScreenState extends State<SetupScreen> {
     );
   }
 
-  Widget _buildDifficultyChip(String value) {
-    final isSelected = _selectedDifficulty == value;
-
-    return ChoiceChip(
-      selected: isSelected,
-      showCheckmark: false,
-      onSelected: (_) {
-        setState(() {
-          _selectedDifficulty = value;
-        });
-      },
-      backgroundColor: const Color(0xFFE9E7E2),
-      selectedColor: AppTheme.primary,
-      side: BorderSide(
-        color: isSelected ? AppTheme.primary : const Color(0xFFE1DDD5),
-      ),
-      shape: const StadiumBorder(),
-      labelPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      label: Center(
-        child: Text(
-          value.toUpperCase(),
-          style: Theme.of(context).textTheme.labelLarge?.copyWith(
-            color: isSelected ? Colors.white : const Color(0xFF57514A),
-            fontWeight: FontWeight.w700,
-            letterSpacing: 1,
-          ),
-        ),
-      ),
-    );
-  }
 }

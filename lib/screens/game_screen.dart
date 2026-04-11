@@ -164,6 +164,33 @@ class _GameScreenState extends State<GameScreen> {
                       child: GameBoard(),
                     ),
                   ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: () {
+                            context.read<GameProvider>().resetBoard();
+                          },
+                          child: const Text('Restart Round'),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: ElevatedButton(
+                          onPressed: () {
+                            context.read<GameProvider>().resetAll();
+                            Navigator.pushNamedAndRemoveUntil(
+                              context,
+                              '/setup',
+                              (_) => false,
+                            );
+                          },
+                          child: const Text('New Game'),
+                        ),
+                      ),
+                    ],
+                  ),
                 ],
               ),
             ),

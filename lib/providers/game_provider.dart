@@ -20,7 +20,6 @@ class GameProvider extends ChangeNotifier {
   int oWins = 0;
   int ties = 0;
   String? gameResult;
-  String difficulty = 'Normal';
   String _startingPlayer = 'X';
   List<int> _winningLine = <int>[];
 
@@ -28,14 +27,6 @@ class GameProvider extends ChangeNotifier {
     player1Name = p1;
     player2Name = p2;
     notifyListeners();
-  }
-
-  void setDifficulty(String d) {
-    const allowed = <String>{'Easy', 'Normal', 'Expert'};
-    if (allowed.contains(d)) {
-      difficulty = d;
-      notifyListeners();
-    }
   }
 
   void makeMove(int index) {
@@ -88,7 +79,6 @@ class GameProvider extends ChangeNotifier {
     oWins = 0;
     ties = 0;
     gameResult = null;
-    difficulty = 'Normal';
     _startingPlayer = 'X';
     _winningLine = <int>[];
     notifyListeners();

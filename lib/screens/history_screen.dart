@@ -134,13 +134,10 @@ class HistoryScreen extends StatelessWidget {
                 ),
               )
             else
-              ListView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: historyProvider.matches.length,
-                itemBuilder: (context, index) {
-                  return MatchTile(match: historyProvider.matches[index]);
-                },
+              Column(
+                children: historyProvider.matches
+                    .map((match) => MatchTile(match: match))
+                    .toList(),
               ),
             const SizedBox(height: 24),
           ],
