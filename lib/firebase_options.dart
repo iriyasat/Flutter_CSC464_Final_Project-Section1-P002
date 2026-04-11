@@ -17,7 +17,10 @@ import 'package:flutter/foundation.dart'
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
-      return web;
+      throw UnsupportedError(
+        'DefaultFirebaseOptions have not been configured for web - '
+        'you can reconfigure this by running the FlutterFire CLI again.',
+      );
     }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
@@ -25,9 +28,15 @@ class DefaultFirebaseOptions {
       case TargetPlatform.iOS:
         return ios;
       case TargetPlatform.macOS:
-        return macos;
+        throw UnsupportedError(
+          'DefaultFirebaseOptions have not been configured for macos - '
+          'you can reconfigure this by running the FlutterFire CLI again.',
+        );
       case TargetPlatform.windows:
-        return windows;
+        throw UnsupportedError(
+          'DefaultFirebaseOptions have not been configured for windows - '
+          'you can reconfigure this by running the FlutterFire CLI again.',
+        );
       case TargetPlatform.linux:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for linux - '
@@ -40,49 +49,20 @@ class DefaultFirebaseOptions {
     }
   }
 
-  static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyBrdHnEtzpLrrA-WpaJIDAqX9rBWbPY_8c',
-    appId: '1:647543822645:web:bec79c7fc3ba89f2db147c',
-    messagingSenderId: '647543822645',
-    projectId: 'group7-tictactoe-p002',
-    authDomain: 'group7-tictactoe-p002.firebaseapp.com',
-    storageBucket: 'group7-tictactoe-p002.firebasestorage.app',
-    measurementId: 'G-QWTGNXSB0K',
-  );
-
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyBkCJ00K2UEFacGLXvBbX2vAA5l6avXtYA',
-    appId: '1:647543822645:android:d2910083cc3517e4db147c',
-    messagingSenderId: '647543822645',
-    projectId: 'group7-tictactoe-p002',
-    storageBucket: 'group7-tictactoe-p002.firebasestorage.app',
+    apiKey: 'AIzaSyA1FvEanZcw-3f6KKR9niZkGUeXT4XpANM',
+    appId: '1:1032388408133:android:6bf8ac8515fbd91d07042c',
+    messagingSenderId: '1032388408133',
+    projectId: 'radiant-toe',
+    storageBucket: 'radiant-toe.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyCnafuIVT0L_qdc1FADZt_TxgUsaf-SAcU',
-    appId: '1:647543822645:ios:8f906e271569f9badb147c',
-    messagingSenderId: '647543822645',
-    projectId: 'group7-tictactoe-p002',
-    storageBucket: 'group7-tictactoe-p002.firebasestorage.app',
+    apiKey: 'AIzaSyBYMCqk9HOAjWv3z_iPPHUTf8saDJmFJ-8',
+    appId: '1:1032388408133:ios:dd8e0987581f235707042c',
+    messagingSenderId: '1032388408133',
+    projectId: 'radiant-toe',
+    storageBucket: 'radiant-toe.firebasestorage.app',
     iosBundleId: 'com.example.tictactoeP002',
-  );
-
-  static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyCnafuIVT0L_qdc1FADZt_TxgUsaf-SAcU',
-    appId: '1:647543822645:ios:8f906e271569f9badb147c',
-    messagingSenderId: '647543822645',
-    projectId: 'group7-tictactoe-p002',
-    storageBucket: 'group7-tictactoe-p002.firebasestorage.app',
-    iosBundleId: 'com.example.tictactoeP002',
-  );
-
-  static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyBrdHnEtzpLrrA-WpaJIDAqX9rBWbPY_8c',
-    appId: '1:647543822645:web:b74c2f6c2f25b23cdb147c',
-    messagingSenderId: '647543822645',
-    projectId: 'group7-tictactoe-p002',
-    authDomain: 'group7-tictactoe-p002.firebaseapp.com',
-    storageBucket: 'group7-tictactoe-p002.firebasestorage.app',
-    measurementId: 'G-FTDRT25RZP',
   );
 }

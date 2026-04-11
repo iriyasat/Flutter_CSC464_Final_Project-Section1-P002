@@ -3,17 +3,17 @@
 <plist version="1.0">
 <dict>
 	<key>API_KEY</key>
-	<string>AIzaSyCnafuIVT0L_qdc1FADZt_TxgUsaf-SAcU</string>
+	<string>AIzaSyBYMCqk9HOAjWv3z_iPPHUTf8saDJmFJ-8</string>
 	<key>GCM_SENDER_ID</key>
-	<string>647543822645</string>
+	<string>1032388408133</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
 	<string>com.example.tictactoeP002</string>
 	<key>PROJECT_ID</key>
-	<string>group7-tictactoe-p002</string>
+	<string>radiant-toe</string>
 	<key>STORAGE_BUCKET</key>
-	<string>group7-tictactoe-p002.firebasestorage.app</string>
+	<string>radiant-toe.firebasestorage.app</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:647543822645:ios:8f906e271569f9badb147c</string>
+	<string>1:1032388408133:ios:dd8e0987581f235707042c</string>
 </dict>
 </plist>

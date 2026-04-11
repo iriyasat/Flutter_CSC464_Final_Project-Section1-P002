@@ -12,6 +12,9 @@ import 'theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   runApp(const RadiantToeApp());
 }
 
@@ -20,65 +23,26 @@ class RadiantToeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<FirebaseApp>(
-      future: Firebase.initializeApp(
-        options: DefaultFirebaseOptions.currentPlatform,
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider<GameProvider>(
+          create: (_) => GameProvider(),
+        ),
+        ChangeNotifierProvider<HistoryProvider>(
+          create: (_) => HistoryProvider(),
+        ),
+      ],
+      child: MaterialApp(
+        title: 'Radiant Toe',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.lightTheme,
+        initialRoute: '/setup',
+        routes: {
+          '/setup': (_) => const SetupScreen(),
+          '/game': (_) => const GameScreen(),
+          '/history': (_) => const HistoryScreen(),
+        },
       ),
-      builder: (context, snapshot) {
-        if (snapshot.hasError) {
-          return MaterialApp(
-            debugShowCheckedModeBanner: false,
-            home: Scaffold(
-              body: Center(
-                child: Text(
-                  'Firebase init failed: ${snapshot.error}',
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: Colors.red,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-            ),
-          );
-        }
-
-        if (snapshot.connectionState != ConnectionState.done) {
-          return const MaterialApp(
-            debugShowCheckedModeBanner: false,
-            home: Scaffold(
-              body: Center(
-                child: CircularProgressIndicator(
-                  color: Color(0xFFFF9800),
-                ),
-              ),
-            ),
-          );
-        }
-
-        return MultiProvider(
-          providers: [
-            ChangeNotifierProvider<GameProvider>(
-              create: (_) => GameProvider(),
-            ),
-            ChangeNotifierProvider<HistoryProvider>(
-              create: (_) => HistoryProvider(),
-            ),
-          ],
-          child: MaterialApp(
-            title: 'Radiant Toe',
-            debugShowCheckedModeBanner: false,
-            theme: AppTheme.lightTheme,
-            initialRoute: '/setup',
-            routes: {
-              '/setup': (_) => const SetupScreen(),
-              '/game': (_) => const GameScreen(),
-              '/history': (_) => const HistoryScreen(),
-            },
-          ),
-        );
-      },
     );
   }
 }
