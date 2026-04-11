@@ -1,30 +1,58 @@
-# Kata Golla by 7
+<h1 align="center">Kata Golla by 7</h1>
 
-A polished Flutter Tic Tac Toe application with modern UI, real-time match history, Firebase Firestore integration, and Provider-based state management.
+<p align="center">
+	A modern Flutter Tic Tac Toe app with real-time Firestore match history, polished UI, and Provider-based state management.
+</p>
 
-## Overview
+<p align="center">
+	<img src="https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white" alt="Flutter" />
+	<img src="https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart&logoColor=white" alt="Dart" />
+	<img src="https://img.shields.io/badge/Firebase-Firestore-FFCA28?logo=firebase&logoColor=black" alt="Firestore" />
+	<img src="https://img.shields.io/badge/State_Management-Provider-5C6BC0" alt="Provider" />
+</p>
 
-Kata Golla by 7 includes:
+---
 
-- Player setup flow with name validation
-- Real-time game board with win/tie detection
-- Turn timer (10 seconds per turn)
-- Automatic timeout rule: if a player runs out of time, the opponent wins
-- Live match history from Firestore
-- Win rate and total match statistics
-- Android and iOS support
+## Table of Contents
+
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Project Architecture](#project-architecture)
+- [Quick Start](#quick-start)
+- [Firebase Setup](#firebase-setup)
+- [Run Commands](#run-commands)
+- [Validation Checklist](#validation-checklist)
+- [Troubleshooting](#troubleshooting)
+
+---
+
+## Features
+
+| Area | Highlights |
+|---|---|
+| Game Setup | Player name validation and smooth start flow |
+| Gameplay | Interactive 3x3 board with win/tie detection |
+| Timer | 10-second turn timer, timeout gives win to opponent |
+| Persistence | Match results saved to Cloud Firestore |
+| History | Real-time match list with win-rate and total-games stats |
+| UX | Light/Dark thematic screens with custom typography |
+| Platforms | Android emulator + iOS simulator ready |
+
+---
 
 ## Tech Stack
 
 - Flutter (Material 3)
 - Dart
-- Provider (state management)
+- Provider
 - Firebase Core
 - Cloud Firestore
 - Google Fonts
 - Intl
 
-## Project Structure
+---
+
+## Project Architecture
 
 ```text
 lib/
@@ -48,41 +76,43 @@ lib/
 		match_tile.dart
 ```
 
-## Prerequisites
+---
+
+## Quick Start
+
+### Prerequisites
 
 - Flutter SDK installed
-- Xcode (for iOS simulator)
-- Android Studio + Android SDK (for Android emulator)
-- CocoaPods installed (`pod --version`)
-- Firebase CLI (`firebase --version`)
-- FlutterFire CLI (`flutterfire --version`)
+- Android SDK + emulator
+- Xcode + iOS simulator
+- CocoaPods
+- Firebase CLI
+- FlutterFire CLI
 
-## Installation
-
-1. Install dependencies:
+### Install
 
 ```bash
 flutter pub get
 ```
 
-2. (Recommended after major dependency changes)
+If needed after dependency changes:
 
 ```bash
 flutter clean
 flutter pub get
 ```
 
+---
+
 ## Firebase Setup
 
-This project uses FlutterFire-generated config.
-
-1. Login to Firebase CLI:
+1. Login
 
 ```bash
 firebase login
 ```
 
-2. Configure FlutterFire for Android and iOS:
+2. Configure FlutterFire
 
 ```bash
 flutterfire configure \
@@ -95,13 +125,11 @@ flutterfire configure \
 	--overwrite-firebase-options
 ```
 
-3. In Firebase Console:
+3. In Firebase Console
 
 - Enable Cloud Firestore API
-- Create Firestore database (`(default)`) in Native mode
-- Set development rules while testing
-
-Example development rules:
+- Create Firestore database `(default)` in Native mode
+- Use development rules while testing
 
 ```txt
 rules_version = '2';
@@ -114,7 +142,9 @@ service cloud.firestore {
 }
 ```
 
-## Run the App
+---
+
+## Run Commands
 
 ### Android
 
@@ -128,29 +158,28 @@ flutter run -d emulator-5554
 flutter run -d 8CEB9BBF-5C7E-4085-B262-6961A5B4F01D
 ```
 
-Or select device interactively:
+### Interactive device picker
 
 ```bash
 flutter run
 ```
 
-## Quality Checks
+---
 
-Run static analysis:
+## Validation Checklist
 
-```bash
-flutter analyze
-```
+- `flutter analyze` passes
+- `flutter test` passes
+- Android launch successful
+- iOS launch successful
+- Finish a match and confirm Firestore document appears under `matches`
+- History screen updates in real-time
 
-Run tests:
+---
 
-```bash
-flutter test
-```
+## Troubleshooting
 
-## iOS CocoaPods Notes
-
-If iOS build fails after Firebase plugin updates, refresh pods:
+### iOS Pod version mismatch
 
 ```bash
 cd ios
@@ -159,29 +188,21 @@ pod install --repo-update
 cd ..
 ```
 
-## Match History Verification
+### Firestore permission denied
 
-1. Start a game
-2. Complete a match (win/tie/timeout)
-3. Open History screen
-4. Confirm:
-	 - New match tile appears
-	 - Total games increases
-	 - Win rate updates
+- Confirm Firestore database exists
+- Confirm rules allow your current development access
+- Verify FlutterFire project matches your active Firebase project
 
-## Troubleshooting
-
-- `permission-denied` from Firestore:
-	- Check Firestore rules and Firebase project selection
-- `database (default) does not exist`:
-	- Create Firestore database in Firebase Console
-- Android install storage errors:
+### Android install/storage issue
 
 ```bash
 adb uninstall com.example.tictactoe_p002
 flutter run -d emulator-5554
 ```
 
-## License
+---
 
-Academic project / coursework repository.
+## Project Context
+
+This repository is maintained as an academic/coursework final project.
