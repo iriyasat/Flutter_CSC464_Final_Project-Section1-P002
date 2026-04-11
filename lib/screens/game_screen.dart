@@ -23,6 +23,11 @@ class _GameScreenState extends State<GameScreen> {
   void initState() {
     super.initState();
     _resultSaved = false;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        context.read<GameProvider>().startTurnTimer();
+      }
+    });
   }
 
   @override
@@ -128,6 +133,14 @@ class _GameScreenState extends State<GameScreen> {
                         color: AppTheme.primary,
                         fontWeight: FontWeight.w700,
                       ),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    '${provider.turnTimeLeft}s',
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      color: const Color(0xFFB7B7BB),
+                      letterSpacing: 1.0,
                     ),
                   ),
                   const SizedBox(height: 18),
