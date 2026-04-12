@@ -18,6 +18,7 @@ class GameScreen extends StatefulWidget {
 class _GameScreenState extends State<GameScreen> {
   bool _resultSaved = false;
   bool _isShowingResultSheet = false;
+  bool _resultPopupShown = false;
 
   @override
   void initState() {
@@ -31,11 +32,32 @@ class _GameScreenState extends State<GameScreen> {
   }
 
   @override
+  void deactivate() {
+    // Close the result modal if it's open
+    if (_isShowingResultSheet) {
+      try {
+        Navigator.of(context, rootNavigator: false).pop();
+      } catch (e) {
+        // Ignore if modal is already closed
+      }
+    }
+    context.read<GameProvider>().stopTurnTimer();
+    super.deactivate();
+  }
+
+  @override
+  void dispose() {
+    context.read<GameProvider>().stopTurnTimer();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final provider = context.watch<GameProvider>();
 
     if (provider.gameResult == null) {
       _resultSaved = false;
+      _resultPopupShown = false;
     } else {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _handleGameResultIfNeeded();
@@ -241,7 +263,7 @@ class _GameScreenState extends State<GameScreen> {
   }
 
   Future<void> _handleGameResultIfNeeded() async {
-    if (!mounted || _isShowingResultSheet) {
+    if (!mounted || _isShowingResultSheet || _resultPopupShown) {
       return;
     }
 
@@ -249,6 +271,8 @@ class _GameScreenState extends State<GameScreen> {
     if (gameProvider.gameResult == null) {
       return;
     }
+
+    _resultPopupShown = true;
 
     if (!_resultSaved) {
       _resultSaved = true;
